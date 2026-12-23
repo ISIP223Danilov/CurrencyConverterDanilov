@@ -1,11 +1,33 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="CurrencyConverterDanilov.Controls.CurrencyInputView">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             x:Class="CurrencyConverterDanilov.Controls.CurrencyInputView"
+             x:Name="Root">
+    <Border Stroke="#E2E8F0"
+            StrokeThickness="1"
+            StrokeShape="RoundRectangle 16"
+            BackgroundColor="White"
+            Padding="16">
+        <VerticalStackLayout Spacing="8">
+            <Label Text="{Binding Title, Source={x:Reference Root}}"
+                   FontSize="13"
+                   TextColor="#64748B"/>
+
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                <Entry Text="{Binding Amount, Source={x:Reference Root}, Mode=TwoWay}"
+                       Keyboard="Numeric"
+                       FontSize="24"
+                       FontAttributes="Bold"
+                       TextColor="#0F172A"
+                       Placeholder="0" />
+
+                <Picker Grid.Column="1"
+                        ItemsSource="{Binding Currencies, Source={x:Reference Root}}"
+                        SelectedItem="{Binding SelectedCurrency, Source={x:Reference Root}, Mode=TwoWay}"
+                        WidthRequest="110"
+                        BackgroundColor="#F1F5F9"
+                        TextColor="#0F172A" />
+            </Grid>
+        </VerticalStackLayout>
+    </Border>
 </ContentView>

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using System.Text.Json;
+﻿using System.Text.Json;
 using CurrencyConverterDanilov.Models;
 
 namespace CurrencyConverterDanilov.Services;
@@ -76,12 +70,13 @@ public class RatesService : IRatesService
         throw new Exception("Нет сети и нет кэша. Обновите курсы, когда появится интернет.");
     }
 
-    public double Convert(RatesResponse rates, string from, string to, double amount)
+    public double Convert(RatesResponse rates, string? from, string? to, double amount)
     {
         if (rates.Rates.Count == 0 || amount <= 0) return 0;
+        if (string.IsNullOrWhiteSpace(from) || string.IsNullOrWhiteSpace(to)) return 0;
 
-        if (!rates.Rates.TryGetValue(from, out var fromRate)) fromRate = 1;
-        if (!rates.Rates.TryGetValue(to, out var toRate)) toRate = 1;
+        if (!rates.Rates.TryGetValue(from, out var fromRate) || fromRate <= 0) fromRate = 1;
+        if (!rates.Rates.TryGetValue(to, out var toRate) || toRate <= 0) toRate = 1;
 
         var inUsd = amount / fromRate;
         return inUsd * toRate;

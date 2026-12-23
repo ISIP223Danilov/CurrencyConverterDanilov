@@ -1,4 +1,4 @@
-﻿namespace CurrencyConverter;
+﻿namespace CurrencyConverterDanilov;
 
 public partial class AppShell : Shell
 {

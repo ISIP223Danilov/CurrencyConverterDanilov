@@ -1,12 +1,76 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:CurrencyConverterDanilov.Controls"
              x:Class="CurrencyConverterDanilov.Views.MainPage"
-             Title="MainPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             BackgroundColor="#F8FAFC"
+             Title="Конвертер валют">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="16">
+
+            <Label Text="Конвертер валют"
+                   FontSize="28"
+                   FontAttributes="Bold"
+                   TextColor="#0F172A"/>
+            <Label Text="Актуальные курсы · REST API · Офлайн-кэш"
+                   FontSize="13"
+                   TextColor="#64748B"/>
+
+            <Border Stroke="#CBD5E1"
+                    StrokeThickness="1"
+                    StrokeShape="RoundRectangle 12"
+                    BackgroundColor="#EEF2FF"
+                    Padding="12,8">
+                <Label Text="{Binding StatusText}"
+                       TextColor="#3730A3"
+                       FontSize="13"/>
+            </Border>
+
+            <controls:CurrencyInputView Title="У меня есть"
+                                        Amount="{Binding AmountFrom, Mode=TwoWay}"
+                                        Currencies="{Binding Currencies}"
+                                        SelectedCurrency="{Binding FromCurrency, Mode=TwoWay}" />
+
+            <Label Text="⇅"
+                   FontSize="26"
+                   HorizontalOptions="Center"
+                   TextColor="#6366F1"/>
+
+            <controls:CurrencyInputView Title="Я получу"
+                                        Amount="{Binding AmountTo, Mode=OneWay}"
+                                        Currencies="{Binding Currencies}"
+                                        SelectedCurrency="{Binding ToCurrency, Mode=TwoWay}" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,0">
+                <Button Text="Обновить курсы"
+                        Command="{Binding RefreshCommand}"
+                        BackgroundColor="#6366F1"
+                        TextColor="White"
+                        CornerRadius="14"
+                        HeightRequest="52"
+                        FontAttributes="Bold"/>
+
+                <Button Grid.Column="1"
+                        Text="Конвертировать"
+                        Command="{Binding ConvertCommand}"
+                        BackgroundColor="#0F172A"
+                        TextColor="White"
+                        CornerRadius="14"
+                        HeightRequest="52"
+                        FontAttributes="Bold"/>
+            </Grid>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}"
+                               IsVisible="{Binding IsBusy}"
+                               Color="#6366F1"
+                               HeightRequest="28"/>
+
+            <Label Text="Данные: open.er-api.com · Кэш: локальный файл"
+                   FontSize="11"
+                   TextColor="#94A3B8"
+                   HorizontalOptions="Center"
+                   Margin="0,12,0,0"/>
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>

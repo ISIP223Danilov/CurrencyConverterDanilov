@@ -1,7 +1,6 @@
-﻿
-using CurrencyConverterDanilov.Views;
+﻿using CurrencyConverterDanilov.Views;
 
-namespace CurrencyConverter;
+namespace CurrencyConverterDanilov;
 
 public partial class App : Application
 {
