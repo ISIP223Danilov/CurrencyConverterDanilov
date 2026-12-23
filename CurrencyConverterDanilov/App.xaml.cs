@@ -1,4 +1,4 @@
-﻿using CurrencyConverter.Views;
+﻿
 using CurrencyConverterDanilov.Views;
 
 namespace CurrencyConverter;
