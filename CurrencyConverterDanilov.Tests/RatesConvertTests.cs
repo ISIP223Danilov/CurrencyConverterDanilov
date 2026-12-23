@@ -2,7 +2,7 @@
 using Xunit;
 
 namespace CurrencyConverterDanilov.Tests;
-
+//
 public class RatesConvertTests
 {
     private static RatesResponse Sample() => FakeRatesService.Sample();
