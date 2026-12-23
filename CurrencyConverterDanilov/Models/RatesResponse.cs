@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-using System.Text.Json.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace CurrencyConverterDanilov.Models;
 
@@ -21,4 +15,7 @@ public class RatesResponse
 
     [JsonIgnore]
     public DateTime CachedAt { get; set; }
+
+    [JsonIgnore]
+    public string SourceName { get; set; } = string.Empty;
 }
